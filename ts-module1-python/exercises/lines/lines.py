@@ -15,11 +15,20 @@ elif not sys.argv[1].endswith(".py"):
 else:
         print(sys.argv[1])
 # opening the file and reading of lines
-try:
-        with open(sys.argv[1]) as file:
-                for line in file:
-                        print(line.strip())
-                print("File opened successfully!")
-except FileNotFoundError:
+        try:
+                with open(sys.argv[1]) as file:
+                        print("File opened successfully!")
+                        count = 0
+                        for line in file:
+                        # This handles blank spaces
+                                if line.strip() == "":
+                                        continue
+                        # This handles whitespaces and comment. it skips them on encounter
+                                if line.strip().startswith("#"):
+                                        continue
+                                count += 1
+                        print(count)
+                        print(line)
+        except FileNotFoundError:
                 print("Error: File not found. Please provide a valid filename.")
         
